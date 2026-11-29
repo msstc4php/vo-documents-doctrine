@@ -13,20 +13,8 @@ Status: stable since 1.0.0; see "Backward compatibility".
 
 ## Install
 
-None of the packages is on Packagist yet, so register the GitHub repositories:
-
-```json
-{
-    "repositories": [
-        { "type": "vcs", "url": "https://github.com/msstc4php/vo-base" },
-        { "type": "vcs", "url": "https://github.com/msstc4php/vo-base-doctrine" },
-        { "type": "vcs", "url": "https://github.com/msstc4php/vo-documents" },
-        { "type": "vcs", "url": "https://github.com/msstc4php/vo-documents-doctrine" }
-    ],
-    "require": {
-        "msstc4php/vo-documents-doctrine": "^1.0"
-    }
-}
+```bash
+composer require msstc4php/vo-documents-doctrine:^1.0
 ```
 
 ## Registering the types
