@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace MSSTC4PHP\ValueObject\Documents\Doctrine\Tests\Unit\Orm;
 
-use Doctrine\DBAL\Platforms\SQLitePlatform;
+use Doctrine\DBAL\Platforms\AbstractPlatform;
 use Doctrine\DBAL\Types\Type;
 use InvalidArgumentException;
 use MSSTC4PHP\ValueObject\Contract\StringConvertible;
@@ -197,6 +197,7 @@ use MSSTC4PHP\ValueObject\Documents\Doctrine\Orm\UsWaDlIdNumberType;
 use MSSTC4PHP\ValueObject\Documents\Doctrine\Orm\UsWiDlIdNumberType;
 use MSSTC4PHP\ValueObject\Documents\Doctrine\Orm\UsWyDlIdNumberType;
 use MSSTC4PHP\ValueObject\Documents\Doctrine\Tests\Support\Samples;
+use MSSTC4PHP\ValueObject\Documents\Doctrine\Tests\Support\Sqlite;
 use MSSTC4PHP\ValueObject\Documents\Document\CA\HealthCard\OnHealthCardNumber;
 use MSSTC4PHP\ValueObject\Documents\Document\CA\HealthCard\OnHealthCardVersionCode;
 use MSSTC4PHP\ValueObject\Documents\Icao\Mrz\Td1;
@@ -397,13 +398,13 @@ use PHPUnit\Framework\TestCase;
 #[CoversClass(SaFamilyNameType::class)]
 final class StringTypesTest extends TestCase
 {
-    private SQLitePlatform $platform;
+    private AbstractPlatform $platform;
 
     #[Override]
     protected function setUp(): void
     {
         TypeRegistrar::registerAll();
-        $this->platform = new SQLitePlatform();
+        $this->platform = Sqlite::platform();
     }
 
     #[DataProviderExternal(Samples::class, 'stringPairs')]

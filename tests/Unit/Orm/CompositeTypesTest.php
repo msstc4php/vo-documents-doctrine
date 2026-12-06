@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace MSSTC4PHP\ValueObject\Documents\Doctrine\Tests\Unit\Orm;
 
-use Doctrine\DBAL\Platforms\SQLitePlatform;
+use Doctrine\DBAL\Platforms\AbstractPlatform;
 use Doctrine\DBAL\Types\Type;
 use InvalidArgumentException;
 use MSSTC4PHP\ValueObject\Contract\ValueObject;
@@ -31,6 +31,7 @@ use MSSTC4PHP\ValueObject\Documents\Doctrine\Orm\TrPersonNameType;
 use MSSTC4PHP\ValueObject\Documents\Doctrine\Orm\TypeRegistrar;
 use MSSTC4PHP\ValueObject\Documents\Doctrine\Orm\UsPersonNameType;
 use MSSTC4PHP\ValueObject\Documents\Doctrine\Tests\Support\Samples;
+use MSSTC4PHP\ValueObject\Documents\Doctrine\Tests\Support\Sqlite;
 use MSSTC4PHP\ValueObject\Documents\Document\RU\Snils;
 use MSSTC4PHP\ValueObject\Documents\Exception\InvalidPersonNameException;
 use MSSTC4PHP\ValueObject\Exception\InvalidValueObjectException;
@@ -63,13 +64,13 @@ use PHPUnit\Framework\TestCase;
 #[CoversClass(SaPersonNameType::class)]
 final class CompositeTypesTest extends TestCase
 {
-    private SQLitePlatform $platform;
+    private AbstractPlatform $platform;
 
     #[Override]
     protected function setUp(): void
     {
         TypeRegistrar::registerAll();
-        $this->platform = new SQLitePlatform();
+        $this->platform = Sqlite::platform();
     }
 
     /**
